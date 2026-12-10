@@ -71,7 +71,7 @@ def get_command_center(db: Session = Depends(get_db)) -> dict:
                 "critical_count": sum(1 for f in fac_fcs if f.stockout_risk == "CRITICAL"),
                 "high_count": sum(1 for f in fac_fcs if f.stockout_risk == "HIGH"),
                 "wastage_risk_units": sum(
-                    e.projected_unused_at_expiry for e in expiring_rescue if e["facility_id"] == fac.id
+                    e["projected_unused_at_expiry"] for e in expiring_rescue if e["facility_id"] == fac.id
                 ),
             }
         )

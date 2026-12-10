@@ -56,6 +56,9 @@ def test_health_openapi_and_command_center(api_client):
     assert "not connected to live hospital" in body["system_disclaimer"].lower()
     assert len(body["network_topology"]["nodes"]) == 5
     assert len(body["network_topology"]["edges"]) == 10
+    node_wastage_sum = sum(n["wastage_risk_units"] for n in body["network_topology"]["nodes"])
+    assert body["kpis"]["expiring_at_risk_units"] > 0
+    assert node_wastage_sum == body["kpis"]["expiring_at_risk_units"]
 
 
 def test_forecasts_and_expiry_endpoints(api_client):
